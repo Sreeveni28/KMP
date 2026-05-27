@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KMP Pattern Matching</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .container {
+            width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        textarea, input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .result {
+            text-align: left;
+            margin-top: 20px;
+            padding-left: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>KMP Pattern Matching Algorithm</h2>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            rows="7"
+            placeholder="Enter Text"
+            required></textarea>
+
+        <br>
+
+        <input
+            type="text"
+            name="pattern"
+            placeholder="Enter Pattern"
+            required>
+
+        <br>
+
+        <button type="submit">
+            Search Pattern
+        </button>
+    </form>
+
+    {% if result is not none %}
+    <div class="result">
+        <h3>Results</h3>
+
+        <p>
+            <strong>Pattern Found At Index:</strong>
+            {{ result if result else "Not Found" }}
+        </p>
+
+        <p>
+            <strong>LPS Array:</strong>
+            {{ lps }}
+        </p>
+
+        <p>
+            <strong>Text Length:</strong>
+            {{ txt_length }}
+        </p>
+
+        <p>
+            <strong>Pattern Length:</strong>
+            {{ pat_length }}
+        </p>
+
+        <p>
+            <strong>Execution Time:</strong>
+            {{ execution_time }} seconds
+        </p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
